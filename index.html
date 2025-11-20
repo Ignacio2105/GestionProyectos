@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Proyectos de IA</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="progress-indicator" id="progressBar"></div>
+    
+    <div class="container">
+        <div class="header no-print">
+            <h1>🤖 Sistema de Gestión de Proyectos de IA</h1>
+            <p class="subtitle">Inteligencia Artificial - Desarrollo e Implementación</p>
+        </div>
+
+        <div class="mode-selector">
+            <h2>Selecciona el Modo de Creación</h2>
+            <div class="mode-buttons">
+                <button class="mode-btn" onclick="selectMode('auto')">
+                    🤖 Generación Automática<br>
+                    <small>El sistema crea un proyecto IA completo</small>
+                </button>
+                <button class="mode-btn" onclick="selectMode('manual')">
+                    ✍️ Creación Manual<br>
+                    <small>Completa los campos tú mismo</small>
+                </button>
+            </div>
+        </div>
+
+        <div class="card hidden" id="sectorCard">
+            <h2>🧠 Selecciona el Área de IA</h2>
+            <div class="sector-selector">
+                <h3>Áreas de Inteligencia Artificial</h3>
+                <div class="sector-grid" id="sectorGrid"></div>
+            </div>
+
+            <div id="previewContainer" class="hidden preview-section">
+                <h3>📋 Vista Previa del Proyecto Seleccionado</h3>
+                <div class="preview-data" id="previewData"></div>
+                <div class="btn-container">
+                    <button class="btn btn-info" onclick="showDetailedPreview()">📄 Ver Acta Completa</button>
+                    <button class="btn btn-success" onclick="confirmAndGenerate()">✅ Confirmar y Generar Proyecto</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card hidden" id="formCard">
+            <h2>📋 Acta de Constitución del Proyecto de IA</h2>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Nombre del Proyecto IA *</label>
+                    <input type="text" id="projectName" placeholder="Ej: Modelo de Predicción de Churn de Clientes">
+                </div>
+                
+                <div class="form-group">
+                    <label>ID del Proyecto *</label>
+                    <input type="text" id="projectCode" placeholder="Ej: IA-2024-001">
+                </div>
+                
+                <div class="form-group">
+                    <label>Organización/Empresa *</label>
+                    <input type="text" id="executingUnit" placeholder="Ej: Tech Solutions Inc.">
+                </div>
+                
+                <div class="form-group">
+                    <label>Área de IA</label>
+                    <input type="text" id="sector" placeholder="Ej: Machine Learning, NLP, Computer Vision">
+                </div>
+                
+                <div class="form-group">
+                    <label>Fecha de Inicio *</label>
+                    <input type="date" id="startDate">
+                </div>
+                
+                <div class="form-group">
+                    <label>Fecha de Fin *</label>
+                    <input type="date" id="endDate">
+                </div>
+                
+                <div class="form-group">
+                    <label>Patrocinador del Proyecto *</label>
+                    <input type="text" id="sponsor" placeholder="Nombre del ejecutivo patrocinador">
+                </div>
+                
+                <div class="form-group">
+                    <label>Data Scientist/Lead del Proyecto *</label>
+                    <input type="text" id="projectManager" placeholder="Nombre del líder técnico">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Descripción del Proyecto IA *</label>
+                <textarea id="description" placeholder="Describe el problema a resolver, el enfoque de IA y el impacto esperado..."></textarea>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Objetivos del Proyecto</label>
+                    <textarea id="objectives" placeholder="Objetivos SMART del proyecto de IA..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Tecnologías y Herramientas</label>
+                    <textarea id="legalFramework" placeholder="Frameworks, librerías, plataformas (TensorFlow, PyTorch, Azure ML, AWS SageMaker)..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Entregables Principales</label>
+                    <textarea id="deliverables" placeholder="Modelo entrenado, documentación, API, dashboard, etc..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Datos Disponibles</label>
+                    <textarea id="beneficiaries" placeholder="Volumen, tipos y fuentes de datos..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Presupuesto ($)</label>
+                    <input type="text" id="budget" placeholder="Ej: $150,000">
+                </div>
+                
+                <div class="form-group">
+                    <label>Recursos Necesarios</label>
+                    <select id="funding">
+                        <option value="">Seleccionar...</option>
+                        <option value="GPU/TPU Cloud">GPU/TPU Cloud</option>
+                        <option value="Servidores On-Premise">Servidores On-Premise</option>
+                        <option value="Plataforma Hybrid">Plataforma Hybrid</option>
+                        <option value="Recursos Compartidos">Recursos Compartidos</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Métrica de Éxito Principal</label>
+                    <input type="text" id="region" placeholder="Ej: Accuracy >95%, ROI >300%">
+                </div>
+                
+                <div class="form-group">
+                    <label>Equipo Involucrado</label>
+                    <input type="text" id="stakeholders" placeholder="Data Scientists, Engineers, Product Managers, Domain Experts">
+                </div>
+            </div>
+
+            <div class="task-section">
+                <h3>📅 Fases del Proyecto IA</h3>
+                <div id="tasksContainer"></div>
+                <button class="btn btn-success" onclick="addTask()">+ Agregar Fase</button>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn btn-primary" onclick="generateCharter()">Generar Acta y Diagrama de Gantt</button>
+            </div>
+        </div>
+
+        <div class="card hidden" id="resultsCard">
+            <div class="success-message no-print">
+                <h2>✅ Proyecto IA Generado Exitosamente</h2>
+                <p>El Acta de Constitución y el Diagrama de Gantt han sido creados correctamente</p>
+            </div>
+
+            <div class="statistics-grid no-print">
+                <div class="stat-card" style="background: linear-gradient(135deg, #c31432 0%, #240b36 100%);">
+                    <h4 id="statActivities">0</h4>
+                    <p>Fases del Proyecto</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                    <h4 id="statDuration">0</h4>
+                    <p>Días de Duración</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <h4 id="statBudget">$ 0</h4>
+                    <p>Presupuesto</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <h4 id="statBeneficiaries">0</h4>
+                    <p>Miembros del Equipo</p>
+                </div>
+            </div>
+
+            <h2 class="no-print">📄 Acta de Constitución del Proyecto IA</h2>
+            <div class="acta-preview" id="actaPreview"></div>
+            
+            <h2 style="margin-top: 40px;" class="no-print">📊 Diagrama de Gantt</h2>
+            <div class="gantt-container">
+                <div class="gantt-chart" id="ganttChart"></div>
+            </div>
+
+            <h2 style="margin-top: 40px;" class="no-print">📈 Línea de Tiempo del Proyecto</h2>
+            <div class="timeline-section no-print" id="timelineSection"></div>
+            
+            <div class="btn-container no-print">
+                <button class="btn btn-primary" onclick="printCharter()">🖨️ Imprimir Acta</button>
+                <button class="btn btn-success" onclick="downloadPDF()">💾 Descargar PDF</button>
+                <button class="btn btn-warning" onclick="editProject()">✏️ Editar Proyecto</button>
+                <button class="btn btn-danger" onclick="resetSystem()">🔄 Nuevo Proyecto</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="watermark">Sistema de Gestión de Proyectos IA v2.0</div>
+
+    <script src="app.js"></script>
+</body>
+</html>
